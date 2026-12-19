@@ -56,6 +56,49 @@ customer-churn-mlops/
 ├── requirements.txt
 └── PROGRESS.md
 ```
+## Dataset
+
+The project uses the IBM Telco Customer Churn dataset.
+
+Source: https://www.kaggle.com/datasets/blastchar/telco-customer-churn
+
+- Total customer records: 7,043
+- Total columns: 21
+- Target variable: Churn
+- Churn customers: 1,869 (26.54%)
+- Non-churn customers: 5,174 (73.46%)
+
+Download the dataset and place it at:
+
+`data/raw/telco_customer_churn.csv`
+
+The raw dataset is excluded from version control.
+
+## Local Setup
+
+Create a Python 3.11 virtual environment and install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+## Data Validation
+
+Run the data loading and validation module:
+
+```bash
+python -m src.data_loader
+```
+
+## Testing
+
+Run automated tests:
+
+```bash
+python -m pytest tests/ -v
+```
+
+Initial data loading and validation tests: 7/7 passed.
 
 ## Project Status
 

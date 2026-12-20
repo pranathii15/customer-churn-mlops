@@ -89,6 +89,56 @@ Run the data loading and validation module:
 ```bash
 python -m src.data_loader
 ```
+## Exploratory Data Analysis
+
+EDA was performed using Pandas, Matplotlib and Seaborn to understand customer behavior, identify data quality issues and investigate factors associated with churn.
+
+### Key Findings
+
+| Metric | Result |
+|---|---:|
+| Total customers | 7,043 |
+| Overall churn rate | 26.54% |
+| Customer retention rate | 73.46% |
+| Average tenure | 32.37 months |
+| Hidden missing values | 11 |
+| Duplicate records | 0 |
+| Month-to-month contract churn | 42.71% |
+| One-year contract churn | 11.27% |
+| Two-year contract churn | 2.83% |
+
+### Churn Distribution
+
+![Churn Distribution](reports/figures/churn_distribution.png)
+
+### Contract Type vs Churn
+
+![Contract vs Churn](reports/figures/contract_vs_churn.png)
+
+### Monthly Charges vs Churn
+
+![Monthly Charges](reports/figures/monthly_charges_vs_churn.png)
+
+### Customer Tenure vs Churn
+
+![Customer Tenure](reports/figures/tenure_vs_churn.png)
+
+### Internet Service vs Churn
+
+![Internet Service](reports/figures/internet_service_vs_churn.png)
+
+### Feature Correlation
+
+![Correlation Heatmap](reports/figures/correlation_heatmap.png)
+
+### Reproduce the Analysis
+
+```bash
+python -m src.eda
+```
+
+All visualizations are generated and stored in `reports/figures/`.
+
 
 ## Testing
 
@@ -98,7 +148,7 @@ Run automated tests:
 python -m pytest tests/ -v
 ```
 
-Initial data loading and validation tests: 7/7 passed.
+Automated data loading, validation and EDA tests: 12/12 passed.
 
 ## Project Status
 

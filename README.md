@@ -147,8 +147,16 @@ Run automated tests:
 ```bash
 python -m pytest tests/ -v
 ```
+### Automated Test Results
 
-Automated data loading, validation and EDA tests: 12/12 passed.
+| Module | Tests Passed |
+|---|---:|
+| Data Loading and Validation | 7/7 |
+| Exploratory Data Analysis | 5/5 |
+| Data Cleaning | 11/11 |
+| Total | 23/23 |
+
+All automated tests passed successfully.
 
 ## Project Status
 
@@ -157,3 +165,42 @@ Under active development.
 The project is being implemented incrementally with testing and version control at every major milestone.
 
 Refer to PROGRESS.md for the development roadmap.
+
+## Data Cleaning
+
+A reusable data cleaning pipeline prepares the raw customer dataset for machine learning.
+
+### Cleaning Operations
+
+- Convert numerical features into appropriate data types.
+- Handle hidden missing values in TotalCharges.
+- Validate missing, negative and infinite numerical values.
+- Validate customer tenure and SeniorCitizen values.
+- Remove customer identifiers from model features.
+- Encode the target variable as binary values.
+- Preserve the original raw dataset.
+
+### Cleaning Results
+
+| Metric | Result |
+|---|---:|
+| Original dataset shape | 7043 x 21 |
+| Cleaned dataset shape | 7043 x 20 |
+| Input features | 19 |
+| Missing values handled | 11 |
+| Remaining missing values | 0 |
+| Customer records retained | 100% |
+
+Missing TotalCharges values for zero-tenure customers are replaced with zero based on a documented domain assumption.
+
+### Run Data Cleaning
+
+```bash
+python -m src.data_cleaning
+```
+
+The cleaned dataset is saved locally at:
+
+`data/processed/cleaned_churn.csv`
+
+Raw and processed datasets are excluded from version control.

@@ -26,10 +26,17 @@ Start Date: December 17, 2026
 - [x] Analyze customer churn patterns
 - [x] Generate 6 EDA visualizations
 - [x] Implement 5 additional EDA tests
-- [x] Verify all 12 automated tests
-- [ ] Handle missing values and duplicates
-- [ ] Implement advanced data validation
+- [x] Implement reusable data cleaning module
+- [x] Handle hidden missing values
+- [x] Validate numerical ranges
+- [x] Remove customer identifier
+- [x] Encode target variable
+- [x] Generate cleaned dataset
+- [x] Implement 11 data cleaning tests
+- [x] Verify all 23 automated tests
+- [ ] Implement full categorical validation
 - [ ] Build preprocessing pipeline
+- [ ] Perform stratified train-test split
 
 ## Phase 3: Machine Learning
 
@@ -103,6 +110,22 @@ Start Date: December 17, 2026
 - Implemented 5 additional automated tests.
 - Successfully executed 12/12 tests in 12.21 seconds.
 - Identified a non-blocking Matplotlib deprecation warning.
+
+### December 28, 2026
+
+- Implemented src/data_cleaning.py.
+- Converted TotalCharges into numerical values.
+- Handled 11 missing charge values for zero-tenure customers.
+- Implemented numerical range and missing value validation.
+- Removed customerID from model features.
+- Encoded Churn as a binary target variable.
+- Generated cleaned dataset with 7,043 rows and 20 columns.
+- Retained all customer records.
+- Implemented 11 synthetic-data-based cleaning tests.
+- Successfully executed all 23 automated tests.
+- Verified that processed datasets are excluded from Git.
+- Resolved Python virtual environment activation issue.
+- Identified 2 existing non-blocking Matplotlib warnings.
 
 ## Pending Technical Tasks
 
